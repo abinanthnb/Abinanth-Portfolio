@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Abinanth N B — Mechatronics Engineer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&family=DM+Mono:wght@300;400&display=swap" rel="stylesheet">
+<style>
+:root {
+  --cream:#f5f2ec; --cream2:#ede9e0; --white:#ffffff;
+  --charcoal:#1a1a1a; --slate:#3d3d3d; --muted:#7a7669; --faint:#b8b3a8; --rule:#ddd9d2;
+  --navy:#0f2044; --teal:#0d7377; --teal-lt:#e6f4f4; --gold:#c9922a; --gold-lt:#faf3e6;
+  --shadow:0 2px 24px rgba(15,32,68,0.08); --shadow-lg:0 8px 48px rgba(15,32,68,0.12);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{background:var(--cream);color:var(--charcoal);font-family:'DM Sans',sans-serif;font-weight:400;font-size:15px;line-height:1.7;-webkit-font-smoothing:antialiased;}
+
+/* Progress */
+#progress{position:fixed;top:0;left:0;height:3px;z-index:300;background:linear-gradient(90deg,var(--teal),var(--navy));width:0%;transition:width .1s linear;}
+
+/* Nav */
+nav{position:fixed;top:0;left:0;right:0;z-index:200;background:rgba(245,242,236,0.94);backdrop-filter:blur(20px);border-bottom:1px solid var(--rule);padding:0 5vw;display:flex;align-items:center;justify-content:space-between;height:68px;}
+.nav-brand{display:flex;align-items:center;gap:12px;text-decoration:none;}
+.nav-brand-monogram{width:38px;height:38px;background:var(--navy);color:#fff;display:flex;align-items:center;justify-content:center;font-family:'Playfair Display',serif;font-size:1.05rem;font-weight:700;flex-shrink:0;}
+.nav-brand-name{font-weight:500;font-size:0.85rem;color:var(--charcoal);display:block;}
+.nav-brand-role{font-size:0.7rem;color:var(--muted);display:block;}
+.nav-links{display:flex;gap:2rem;list-style:none;}
+.nav-links a{font-size:0.78rem;font-weight:500;color:var(--muted);text-decoration:none;letter-spacing:0.04em;transition:color .2s;}
+.nav-links a:hover,.nav-links a.active{color:var(--teal);}
+.nav-hire{font-size:0.75rem;font-weight:500;letter-spacing:0.08em;text-transform:uppercase;text-decoration:none;padding:.55rem 1.4rem;background:var(--navy);color:#fff;transition:background .2s,transform .2s;}
+.nav-hire:hover{background:var(--teal);transform:translateY(-1px);}
+
+/* Hero */
+.hero{min-height:100vh;display:grid;grid-template-columns:1fr 420px;align-items:center;padding:100px 5vw 60px;gap:5vw;background:var(--white);position:relative;overflow:hidden;}
+.hero::before{content:'';position:absolute;top:0;right:0;width:48%;height:100%;background:var(--cream);z-index:0;}
+.hero-left,.hero-right{position:relative;z-index:1;}
+.hero-eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:0.7rem;font-weight:500;letter-spacing:0.14em;text-transform:uppercase;color:var(--teal);margin-bottom:1.4rem;animation:fadeUp .7s ease both;}
+.hero-eyebrow::before{content:'';display:inline-block;width:28px;height:1px;background:var(--teal);}
+.hero-name{font-family:'Playfair Display',serif;font-weight:700;font-size:clamp(3rem,6vw,5.5rem);line-height:1.0;letter-spacing:-0.02em;color:var(--navy);margin-bottom:.5rem;animation:fadeUp .7s .1s ease both;}
+.hero-name span{color:var(--teal);}
+.hero-subtitle{font-family:'Playfair Display',serif;font-style:italic;font-size:clamp(1.1rem,2.2vw,1.5rem);color:var(--muted);margin-bottom:1.8rem;animation:fadeUp .7s .18s ease both;}
+.hero-bio{font-size:0.93rem;color:var(--slate);line-height:1.85;max-width:520px;margin-bottom:2.4rem;animation:fadeUp .7s .26s ease both;}
+.hero-actions{display:flex;gap:1rem;flex-wrap:wrap;animation:fadeUp .7s .34s ease both;}
+.btn{display:inline-flex;align-items:center;gap:8px;font-size:0.78rem;font-weight:500;letter-spacing:0.06em;text-decoration:none;padding:.75rem 1.8rem;transition:all .22s ease;}
+.btn-primary{background:var(--navy);color:#fff;}
+.btn-primary:hover{background:var(--teal);transform:translateY(-2px);box-shadow:0 6px 24px rgba(13,115,119,.3);}
+.btn-outline{border:1.5px solid var(--navy);color:var(--navy);}
+.btn-outline:hover{background:var(--navy);color:#fff;transform:translateY(-2px);}
+.hero-kpis{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--rule);margin-top:2.8rem;animation:fadeUp .7s .42s ease both;}
+.kpi{padding:1.4rem 0 0;border-right:1px solid var(--rule);}
+.kpi:last-child{border-right:none;padding-left:1.5rem;}
+.kpi:nth-child(2){padding-left:1.5rem;}
+.kpi-val{font-family:'Playfair Display',serif;font-weight:700;font-size:2.2rem;color:var(--navy);line-height:1;}
+.kpi-val sup{font-size:1rem;vertical-align:super;color:var(--teal);}
+.kpi-label{font-size:0.7rem;color:var(--muted);letter-spacing:0.06em;text-transform:uppercase;margin-top:.3rem;}
+
+/* Profile card */
+.profile-card{background:var(--white);border:1px solid var(--rule);box-shadow:var(--shadow-lg);animation:fadeLeft .9s .3s ease both;overflow:hidden;}
+.profile-card-header{background:var(--navy);padding:2rem 1.8rem;display:flex;align-items:center;gap:1.2rem;}
+.profile-avatar{width:64px;height:64px;background:linear-gradient(135deg,var(--teal),#0a5a5e);display:flex;align-items:center;justify-content:center;font-family:'Playfair Display',serif;font-weight:700;font-size:1.6rem;color:#fff;flex-shrink:0;border-radius:50%;border:3px solid rgba(255,255,255,.15);}
+.profile-header-info h3{font-family:'Playfair Display',serif;font-weight:600;font-size:1.05rem;color:#fff;}
+.profile-header-info p{font-size:.72rem;color:rgba(255,255,255,.6);margin-top:2px;}
+.profile-badge{display:inline-block;margin-top:6px;font-size:.62rem;letter-spacing:.1em;text-transform:uppercase;background:rgba(13,115,119,.4);color:rgba(255,255,255,.85);border:1px solid rgba(13,115,119,.6);padding:3px 10px;}
+.profile-body{padding:1.4rem 1.8rem;}
+.profile-row{display:flex;align-items:flex-start;gap:.9rem;padding:.75rem 0;border-bottom:1px solid var(--rule);text-decoration:none;color:var(--charcoal);transition:color .18s;}
+.profile-row:last-child{border-bottom:none;}
+.profile-row:hover{color:var(--teal);}
+.profile-row-icon{font-size:.95rem;flex-shrink:0;margin-top:1px;}
+.profile-row-label{font-size:.68rem;font-weight:500;color:var(--muted);letter-spacing:.06em;text-transform:uppercase;}
+.profile-row-val{font-size:.8rem;color:inherit;margin-top:1px;}
+
+/* Sections */
+section{padding:90px 5vw;}
+.section-eyebrow{display:flex;align-items:center;gap:10px;font-size:.7rem;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--teal);margin-bottom:.8rem;}
+.section-eyebrow::after{content:'';flex:1;height:1px;background:var(--rule);max-width:60px;}
+.section-heading{font-family:'Playfair Display',serif;font-weight:700;font-size:clamp(2rem,4vw,3rem);color:var(--navy);line-height:1.1;margin-bottom:3rem;letter-spacing:-0.02em;}
+.section-heading em{font-style:italic;font-weight:400;color:var(--teal);}
+.bg-cream{background:var(--cream);}
+.bg-white{background:var(--white);}
+
+/* Skills */
+.skills-wrap{display:grid;grid-template-columns:1fr 1fr;gap:3rem;}
+.skill-group-title{font-size:.72rem;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);padding-bottom:.8rem;border-bottom:1px solid var(--rule);margin-bottom:1.2rem;}
+.skill-chips{display:flex;flex-wrap:wrap;gap:.5rem;}
+.chip{font-size:.78rem;padding:.45rem 1rem;border:1px solid var(--rule);background:var(--white);color:var(--slate);transition:all .2s;cursor:default;}
+.chip:hover{border-color:var(--teal);color:var(--teal);background:var(--teal-lt);transform:translateY(-2px);}
+.chip.soft{background:var(--cream2);}
+.chip.soft:hover{border-color:var(--navy);color:var(--navy);background:#e8ecf4;}
+
+/* Projects */
+.projects-wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:1.5rem;}
+.project-card{background:var(--white);border:1px solid var(--rule);padding:2.2rem;position:relative;transition:box-shadow .28s,transform .28s;overflow:hidden;}
+.project-card::before{content:'';position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--teal);transform:scaleY(0);transform-origin:top;transition:transform .3s ease;}
+.project-card:hover{box-shadow:var(--shadow-lg);transform:translateY(-4px);}
+.project-card:hover::before{transform:scaleY(1);}
+.project-num{font-family:'DM Mono',monospace;font-size:.7rem;color:var(--faint);letter-spacing:.08em;margin-bottom:1rem;}
+.project-tags{display:flex;gap:.4rem;flex-wrap:wrap;margin-bottom:.8rem;}
+.project-tag-item{font-size:.65rem;font-weight:500;letter-spacing:.08em;text-transform:uppercase;background:var(--teal-lt);color:var(--teal);border:1px solid rgba(13,115,119,.2);padding:.22rem .7rem;}
+.project-title{font-family:'Playfair Display',serif;font-weight:600;font-size:1.15rem;color:var(--navy);line-height:1.3;margin-bottom:.8rem;}
+.project-desc{font-size:.84rem;color:var(--muted);line-height:1.8;}
+.project-footer{margin-top:1.6rem;padding-top:1.2rem;border-top:1px solid var(--rule);display:flex;align-items:center;justify-content:space-between;}
+.project-date{font-size:.72rem;color:var(--faint);font-family:'DM Mono',monospace;}
+.project-arrow{width:32px;height:32px;border:1px solid var(--rule);display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:.9rem;transition:all .2s;}
+.project-card:hover .project-arrow{background:var(--teal);border-color:var(--teal);color:#fff;}
+
+/* Education */
+.edu-timeline{max-width:780px;}
+.edu-entry{display:grid;grid-template-columns:160px 1fr;gap:0 2.5rem;padding-bottom:3rem;position:relative;}
+.edu-entry:not(:last-child)::after{content:'';position:absolute;left:159px;top:10px;bottom:0;width:1px;background:var(--rule);}
+.edu-year-col{text-align:right;padding-top:2px;}
+.edu-year{font-family:'DM Mono',monospace;font-size:.72rem;color:var(--muted);letter-spacing:.04em;}
+.edu-grade-badge{display:inline-block;margin-top:8px;font-size:.68rem;font-weight:500;color:var(--teal);background:var(--teal-lt);border:1px solid rgba(13,115,119,.25);padding:.2rem .65rem;}
+.edu-content-col{position:relative;padding-left:1.8rem;}
+.edu-content-col::before{content:'';position:absolute;left:-5px;top:6px;width:10px;height:10px;border-radius:50%;background:var(--white);border:2px solid var(--teal);}
+.edu-degree{font-family:'Playfair Display',serif;font-weight:600;font-size:1.05rem;color:var(--navy);margin-bottom:.3rem;}
+.edu-institution{font-size:.84rem;color:var(--slate);}
+.edu-stream{font-size:.72rem;color:var(--teal);letter-spacing:.06em;text-transform:uppercase;margin-top:.4rem;font-weight:500;}
+
+/* Credentials */
+.cred-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:1.2rem;}
+.cred-card{background:var(--white);border:1px solid var(--rule);padding:1.8rem;transition:box-shadow .2s,transform .2s;}
+.cred-card:hover{box-shadow:var(--shadow);transform:translateY(-3px);}
+.cred-icon-wrap{width:44px;height:44px;background:var(--teal-lt);border:1px solid rgba(13,115,119,.2);display:flex;align-items:center;justify-content:center;font-size:1.2rem;margin-bottom:1.1rem;}
+.cred-type{font-size:.65rem;font-weight:500;letter-spacing:.1em;text-transform:uppercase;margin-bottom:.5rem;}
+.cred-type.cert{color:var(--gold);}
+.cred-type.intern{color:var(--teal);}
+.cred-title{font-family:'Playfair Display',serif;font-weight:600;font-size:.98rem;color:var(--navy);margin-bottom:.5rem;line-height:1.3;}
+.cred-desc{font-size:.82rem;color:var(--muted);line-height:1.75;}
+.cred-footer{margin-top:1.1rem;font-size:.72rem;color:var(--faint);font-family:'DM Mono',monospace;}
+
+/* About */
+.misc-wrap{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:start;}
+.misc-heading{font-family:'Playfair Display',serif;font-weight:600;font-size:1.15rem;color:var(--navy);margin-bottom:1.4rem;}
+.interest-list{display:flex;flex-direction:column;gap:.7rem;}
+.interest-item{display:flex;align-items:center;gap:.9rem;padding:.85rem 1.1rem;background:var(--white);border:1px solid var(--rule);font-size:.85rem;color:var(--slate);transition:all .2s;cursor:default;}
+.interest-item:hover{border-color:var(--teal);color:var(--teal);background:var(--teal-lt);}
+.interest-icon{font-size:1.1rem;}
+.lang-grid{display:grid;grid-template-columns:1fr 1fr;gap:.7rem;}
+.lang-card{padding:1rem 1.2rem;background:var(--white);border:1px solid var(--rule);display:flex;align-items:center;gap:.7rem;font-size:.85rem;color:var(--slate);transition:all .2s;cursor:default;}
+.lang-card:hover{border-color:var(--navy);color:var(--navy);}
+.lang-flag{font-size:1.3rem;}
+
+/* Footer */
+footer{background:var(--navy);padding:3rem 5vw;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1.5rem;}
+.footer-left{display:flex;align-items:center;gap:1rem;}
+.footer-monogram{width:36px;height:36px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.15);display:flex;align-items:center;justify-content:center;font-family:'Playfair Display',serif;font-size:.95rem;font-weight:700;color:#fff;}
+.footer-info{font-size:.78rem;color:rgba(255,255,255,.5);}
+.footer-info strong{color:rgba(255,255,255,.85);}
+.footer-links{display:flex;gap:1.5rem;}
+.footer-links a{font-size:.75rem;color:rgba(255,255,255,.45);text-decoration:none;letter-spacing:.05em;transition:color .2s;}
+.footer-links a:hover{color:var(--teal);}
+
+/* Animations */
+@keyframes fadeUp{from{opacity:0;transform:translateY(20px);}to{opacity:1;transform:none;}}
+@keyframes fadeLeft{from{opacity:0;transform:translateX(20px);}to{opacity:1;transform:none;}}
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .65s ease,transform .65s ease;}
+.reveal.on{opacity:1;transform:none;}
+.reveal-left{opacity:0;transform:translateX(24px);transition:opacity .65s ease,transform .65s ease;}
+.reveal-left.on{opacity:1;transform:none;}
+
+@media(max-width:960px){
+  nav{padding:0 1.4rem;}
+  .nav-links{display:none;}
+  .hero{grid-template-columns:1fr;padding:88px 1.4rem 50px;}
+  .hero::before{display:none;}
+  .hero-right{order:-1;}
+  section{padding:60px 1.4rem;}
+  .skills-wrap,.misc-wrap{grid-template-columns:1fr;gap:2rem;}
+  .edu-entry{grid-template-columns:1fr;gap:.5rem;}
+  .edu-entry::after{display:none;}
+  .edu-year-col{text-align:left;}
+  footer{padding:2rem 1.4rem;flex-direction:column;align-items:flex-start;}
+}
+</style>
+</head>
+<body>
+
+<div id="progress"></div>
+
+<nav>
+  <a class="nav-brand" href="#">
+    <div class="nav-brand-monogram">A</div>
+    <div>
+      <span class="nav-brand-name">Abinanth N B</span>
+      <span class="nav-brand-role">Mechatronics Engineer</span>
+    </div>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#education">Education</a></li>
+    <li><a href="#credentials">Credentials</a></li>
+    <li><a href="#about">About</a></li>
+  </ul>
+  <a class="nav-hire" href="mailto:abinanthnb@gmail.com">Get in Touch</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-left">
+    <div class="hero-eyebrow">Open to Internships &amp; Opportunities</div>
+    <h1 class="hero-name">Abinanth<br><span>N B</span></h1>
+    <p class="hero-subtitle">Mechatronics Engineering Student</p>
+    <p class="hero-bio">Ambitious engineering student with a strong foundation in AI-driven robotics and intelligent systems. Skilled in Python, PLC programming, IoT, and ROS — driven by a passion for turning complex engineering challenges into real-world automated solutions.</p>
+    <div class="hero-actions">
+      <a href="https://github.com/abinanthnb" target="_blank" class="btn btn-primary">View GitHub &rarr;</a>
+      <a href="https://linkedin.com/in/abinanth-n-b-8b69002b8" target="_blank" class="btn btn-outline">LinkedIn Profile</a>
+    </div>
+    <div class="hero-kpis">
+      <div class="kpi"><div class="kpi-val">8.41<sup>★</sup></div><div class="kpi-label">Current CGPA</div></div>
+      <div class="kpi"><div class="kpi-val">2<sup>+</sup></div><div class="kpi-label">Projects Built</div></div>
+      <div class="kpi"><div class="kpi-val">4</div><div class="kpi-label">Languages Known</div></div>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="profile-card">
+      <div class="profile-card-header">
+        <div class="profile-avatar">A</div>
+        <div>
+          <div class="profile-header-info">
+            <h3>Abinanth N B</h3>
+            <p>B.E. Mechatronics Engineering</p>
+            <p>Kumaraguru College of Technology</p>
+          </div>
+          <span class="profile-badge">Batch 2023 – 2027</span>
+        </div>
+      </div>
+      <div class="profile-body">
+        <a class="profile-row" href="tel:8870491389">
+          <span class="profile-row-icon">📱</span>
+          <div><div class="profile-row-label">Phone</div><div class="profile-row-val">+91 88704 91389</div></div>
+        </a>
+        <a class="profile-row" href="mailto:abinanthnb@gmail.com">
+          <span class="profile-row-icon">✉️</span>
+          <div><div class="profile-row-label">Email</div><div class="profile-row-val">abinanthnb@gmail.com</div></div>
+        </a>
+        <a class="profile-row" href="https://github.com/abinanthnb" target="_blank">
+          <span class="profile-row-icon">⌥</span>
+          <div><div class="profile-row-label">GitHub</div><div class="profile-row-val">github.com/abinanthnb</div></div>
+        </a>
+        <a class="profile-row" href="https://linkedin.com/in/abinanth-n-b-8b69002b8" target="_blank">
+          <span class="profile-row-icon">💼</span>
+          <div><div class="profile-row-label">LinkedIn</div><div class="profile-row-val">abinanth-n-b</div></div>
+        </a>
+        <div class="profile-row">
+          <span class="profile-row-icon">📍</span>
+          <div><div class="profile-row-label">Location</div><div class="profile-row-val">Sathyamangalam, Tamil Nadu</div></div>
+        </div>
+        <div class="profile-row">
+          <span class="profile-row-icon">🎂</span>
+          <div><div class="profile-row-label">Date of Birth</div><div class="profile-row-val">09 May 2006</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills" class="bg-cream">
+  <div class="reveal">
+    <div class="section-eyebrow">01 — Competencies</div>
+    <h2 class="section-heading">Skills &amp; <em>Expertise</em></h2>
+  </div>
+  <div class="skills-wrap">
+    <div class="reveal">
+      <div class="skill-group-title">Technical Skills</div>
+      <div class="skill-chips">
+        <span class="chip">Python (Advanced)</span>
+        <span class="chip">PLC Programming</span>
+        <span class="chip">ROS</span>
+        <span class="chip">SQL</span>
+        <span class="chip">ESP32</span>
+        <span class="chip">IoT Systems</span>
+        <span class="chip">Robotics</span>
+        <span class="chip">Sensors &amp; Actuators</span>
+        <span class="chip">Industrial Automation</span>
+        <span class="chip">Cloud Integration</span>
+        <span class="chip">Microcontrollers</span>
+      </div>
+    </div>
+    <div class="reveal">
+      <div class="skill-group-title">Professional Skills</div>
+      <div class="skill-chips">
+        <span class="chip soft">Active Listening</span>
+        <span class="chip soft">Effective Communication</span>
+        <span class="chip soft">Self-Directed Learning</span>
+        <span class="chip soft">Leadership</span>
+        <span class="chip soft">Analytical Thinking</span>
+        <span class="chip soft">Team Collaboration</span>
+        <span class="chip soft">Problem Solving</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects" class="bg-white">
+  <div class="reveal">
+    <div class="section-eyebrow">02 — Portfolio</div>
+    <h2 class="section-heading">Featured <em>Projects</em></h2>
+  </div>
+  <div class="projects-wrap">
+    <div class="project-card reveal">
+      <div class="project-num">PROJECT / 01</div>
+      <div class="project-tags">
+        <span class="project-tag-item">PLC</span>
+        <span class="project-tag-item">Automation</span>
+        <span class="project-tag-item">Hardware</span>
+      </div>
+      <h3 class="project-title">PLC-Based Automated Juice Vending Machine</h3>
+      <p class="project-desc">Designed and implemented an automated juice vending machine using PLC programming and sensors and actuators for accurate dispensing. Integrated control logic for precise portion measurement and reliable, repeatable operation.</p>
+      <div class="project-footer">
+        <span class="project-date">OCT 2025</span>
+        <div class="project-arrow">→</div>
+      </div>
+    </div>
+    <div class="project-card reveal">
+      <div class="project-num">PROJECT / 02</div>
+      <div class="project-tags">
+        <span class="project-tag-item">IoT</span>
+        <span class="project-tag-item">Cloud</span>
+        <span class="project-tag-item">ESP32</span>
+      </div>
+      <h3 class="project-title">IoT-Based Temperature Control System</h3>
+      <p class="project-desc">Developed an IoT-enabled system to monitor and control temperature remotely using microcontrollers and cloud integration. Enables real-time data logging and automated temperature regulation accessible from any device, anywhere.</p>
+      <div class="project-footer">
+        <span class="project-date">AUG 2025</span>
+        <div class="project-arrow">→</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EDUCATION -->
+<section id="education" class="bg-cream">
+  <div class="reveal">
+    <div class="section-eyebrow">03 — Academic Background</div>
+    <h2 class="section-heading">Education <em>Timeline</em></h2>
+  </div>
+  <div class="edu-timeline">
+    <div class="edu-entry reveal">
+      <div class="edu-year-col">
+        <div class="edu-year">2023 – 2027</div>
+        <div class="edu-grade-badge">CGPA 8.41</div>
+      </div>
+      <div class="edu-content-col">
+        <div class="edu-degree">B.E. Mechatronics Engineering</div>
+        <div class="edu-institution">Kumaraguru College of Technology, Coimbatore</div>
+        <div class="edu-stream">Undergraduate · Currently Pursuing</div>
+      </div>
+    </div>
+    <div class="edu-entry reveal">
+      <div class="edu-year-col">
+        <div class="edu-year">2011 – 2023</div>
+        <div class="edu-grade-badge">92.5%</div>
+      </div>
+      <div class="edu-content-col">
+        <div class="edu-degree">Higher Secondary Certificate (HSC)</div>
+        <div class="edu-institution">Little Flower Matriculation Higher Secondary School</div>
+        <div class="edu-stream">Science Stream</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CREDENTIALS -->
+<section id="credentials" class="bg-white">
+  <div class="reveal">
+    <div class="section-eyebrow">04 — Experience &amp; Credentials</div>
+    <h2 class="section-heading">Certifications &amp; <em>Internship</em></h2>
+  </div>
+  <div class="cred-grid">
+    <div class="cred-card reveal">
+      <div class="cred-icon-wrap">🏅</div>
+      <div class="cred-type cert">Certification</div>
+      <div class="cred-title">IoT and Robotics Certification</div>
+      <p class="cred-desc">Comprehensive certification covering IoT device architecture, sensor integration, networking protocols, and robotics systems fundamentals from industry practitioners.</p>
+      <div class="cred-footer">Mindenious Edutech &nbsp;·&nbsp; 2025</div>
+    </div>
+    <div class="cred-card reveal">
+      <div class="cred-icon-wrap">🤖</div>
+      <div class="cred-type intern">Internship</div>
+      <div class="cred-title">IoT and Robotics Internship</div>
+      <p class="cred-desc">Gained hands-on industry experience with IoT devices, sensors, and robotics systems. Contributed to practical projects implementing automated and intelligent solutions in a professional environment.</p>
+      <div class="cred-footer">Mindenious Edutech &nbsp;·&nbsp; 2025</div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about" class="bg-cream">
+  <div class="reveal">
+    <div class="section-eyebrow">05 — Personal Profile</div>
+    <h2 class="section-heading">Interests &amp; <em>Languages</em></h2>
+  </div>
+  <div class="misc-wrap">
+    <div class="reveal">
+      <div class="misc-heading">Personal Interests</div>
+      <div class="interest-list">
+        <div class="interest-item"><span class="interest-icon">🤖</span> AI &amp; Robotics Projects</div>
+        <div class="interest-item"><span class="interest-icon">🔬</span> Emerging Technologies</div>
+        <div class="interest-item"><span class="interest-icon">🏅</span> Team Sports</div>
+        <div class="interest-item"><span class="interest-icon">🧩</span> Problem Solving &amp; Innovation</div>
+      </div>
+    </div>
+    <div class="reveal-left">
+      <div class="misc-heading">Languages Known</div>
+      <div class="lang-grid">
+        <div class="lang-card"><span class="lang-flag">🇬🇧</span> English</div>
+        <div class="lang-card"><span class="lang-flag">🇮🇳</span> Tamil</div>
+        <div class="lang-card"><span class="lang-flag">🇮🇳</span> Kannada</div>
+        <div class="lang-card"><span class="lang-flag">🇩🇪</span> German</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-left">
+    <div class="footer-monogram">A</div>
+    <div class="footer-info">
+      <div><strong>Abinanth N B</strong> &nbsp;·&nbsp; B.E Mechatronics, KCT</div>
+      <div>Sathyamangalam, Tamil Nadu &nbsp;·&nbsp; DOB: 09 May 2006</div>
+    </div>
+  </div>
+  <div class="footer-links">
+    <a href="https://github.com/abinanthnb" target="_blank">GitHub</a>
+    <a href="https://linkedin.com/in/abinanth-n-b-8b69002b8" target="_blank">LinkedIn</a>
+    <a href="mailto:abinanthnb@gmail.com">Email</a>
+    <a href="tel:8870491389">Phone</a>
+  </div>
+</footer>
+
+<script>
+  // Scroll progress
+  const prog = document.getElementById('progress');
+  window.addEventListener('scroll', () => {
+    prog.style.width = (window.scrollY / (document.body.scrollHeight - window.innerHeight) * 100) + '%';
+  }, { passive: true });
+
+  // Reveal on scroll
+  const obs = new IntersectionObserver((entries) => {
+    entries.forEach((e, i) => {
+      if (e.isIntersecting) {
+        setTimeout(() => e.target.classList.add('on'), i * 100);
+        obs.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.reveal, .reveal-left').forEach(el => obs.observe(el));
+
+  // Active nav link highlight
+  const sections = document.querySelectorAll('section[id]');
+  const navLinks = document.querySelectorAll('.nav-links a');
+  window.addEventListener('scroll', () => {
+    let current = '';
+    sections.forEach(s => { if (window.scrollY >= s.offsetTop - 100) current = s.id; });
+    navLinks.forEach(a => {
+      a.classList.remove('active');
+      if (a.getAttribute('href') === '#' + current) a.classList.add('active');
+    });
+  }, { passive: true });
+</script>
+</body>
+</html>
